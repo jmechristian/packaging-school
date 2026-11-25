@@ -192,6 +192,8 @@ const SalesBar = () => {
               {copied ? 'Copied' : 'Copy code'}
             </button>
             <div className='flex items-center gap-1 text-xs font-medium !leading-none text-white sm:text-sm'>
+              <span className='font-semibold'>{COUPON_CODE}</span>
+              <span className='text-white/40'>|</span>
               <ClockIcon
                 className='h-3.5 w-3.5 shrink-0 text-clemson'
                 aria-hidden='true'
