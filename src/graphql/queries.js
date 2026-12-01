@@ -793,56 +793,6 @@ export const listAPS2025MediaItems = /* GraphQL */ `
     }
   }
 `;
-export const getCompany = /* GraphQL */ `
-  query GetCompany($id: ID!) {
-    getCompany(id: $id) {
-      id
-      name
-      Employees {
-        nextToken
-        __typename
-      }
-      website
-      email
-      phone
-      street_1
-      street_2
-      city
-      state
-      zip
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const listCompanies = /* GraphQL */ `
-  query ListCompanies(
-    $filter: ModelCompanyFilterInput
-    $limit: Int
-    $nextToken: String
-  ) {
-    listCompanies(filter: $filter, limit: $limit, nextToken: $nextToken) {
-      items {
-        id
-        name
-        website
-        email
-        phone
-        street_1
-        street_2
-        city
-        state
-        zip
-        createdAt
-        updatedAt
-        __typename
-      }
-      nextToken
-      __typename
-    }
-  }
-`;
 export const getUser = /* GraphQL */ `
   query GetUser($id: ID!) {
     getUser(id: $id) {
@@ -860,7 +810,6 @@ export const getUser = /* GraphQL */ `
       picture
       linkedin
       location
-      companyID
       cmpmFormID
       cmpmForm {
         id
@@ -1119,7 +1068,6 @@ export const listUsers = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -1171,7 +1119,6 @@ export const getUserXp = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -1379,7 +1326,6 @@ export const getLearningPathProgress = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -1820,7 +1766,6 @@ export const getCMPMForm = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -1943,7 +1888,6 @@ export const getIcpfCmpmForm = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -2098,7 +2042,6 @@ export const getPgsfForm = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -2257,7 +2200,6 @@ export const getCPSForm = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -2812,10 +2754,6 @@ export const getLMSModule = /* GraphQL */ `
       subheadline
       objectives
       mediaType
-      slides {
-        nextToken
-        __typename
-      }
       media
       quiz {
         id
@@ -3006,40 +2944,6 @@ export const listObjectives = /* GraphQL */ `
     }
   }
 `;
-export const getSlide = /* GraphQL */ `
-  query GetSlide($id: ID!) {
-    getSlide(id: $id) {
-      id
-      slideSource
-      description
-      createdAt
-      updatedAt
-      lMSModuleSlidesId
-      __typename
-    }
-  }
-`;
-export const listSlides = /* GraphQL */ `
-  query ListSlides(
-    $filter: ModelSlideFilterInput
-    $limit: Int
-    $nextToken: String
-  ) {
-    listSlides(filter: $filter, limit: $limit, nextToken: $nextToken) {
-      items {
-        id
-        slideSource
-        description
-        createdAt
-        updatedAt
-        lMSModuleSlidesId
-        __typename
-      }
-      nextToken
-      __typename
-    }
-  }
-`;
 export const getTimestamp = /* GraphQL */ `
   query GetTimestamp($id: ID!) {
     getTimestamp(id: $id) {
@@ -3080,6 +2984,9 @@ export const getStaff = /* GraphQL */ `
       title
       image
       linkedIn
+      email
+      departmentId
+      active
       createdAt
       updatedAt
       __typename
@@ -3099,6 +3006,9 @@ export const listStaff = /* GraphQL */ `
         title
         image
         linkedIn
+        email
+        departmentId
+        active
         createdAt
         updatedAt
         __typename
@@ -3506,52 +3416,6 @@ export const listTestimonials = /* GraphQL */ `
     }
   }
 `;
-export const getWorkshopForm = /* GraphQL */ `
-  query GetWorkshopForm($id: ID!) {
-    getWorkshopForm(id: $id) {
-      firstName
-      lastName
-      email
-      phone
-      companyName
-      eventDate
-      audienceSize
-      eventLocation
-      eventDescription
-      id
-      createdOn
-      updatedOn
-      __typename
-    }
-  }
-`;
-export const listWorkshopForms = /* GraphQL */ `
-  query ListWorkshopForms(
-    $filter: ModelWorkshopFormFilterInput
-    $limit: Int
-    $nextToken: String
-  ) {
-    listWorkshopForms(filter: $filter, limit: $limit, nextToken: $nextToken) {
-      items {
-        firstName
-        lastName
-        email
-        phone
-        companyName
-        eventDate
-        audienceSize
-        eventLocation
-        eventDescription
-        id
-        createdOn
-        updatedOn
-        __typename
-      }
-      nextToken
-      __typename
-    }
-  }
-`;
 export const getCourseClick = /* GraphQL */ `
   query GetCourseClick($id: ID!) {
     getCourseClick(id: $id) {
@@ -3703,46 +3567,6 @@ export const listCourseSearches = /* GraphQL */ `
         term
         ipAddress
         country
-        createdAt
-        updatedAt
-        __typename
-      }
-      nextToken
-      __typename
-    }
-  }
-`;
-export const getCyberMondayClick = /* GraphQL */ `
-  query GetCyberMondayClick($id: ID!) {
-    getCyberMondayClick(id: $id) {
-      id
-      object
-      ipAddress
-      country
-      device
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const listCyberMondayClicks = /* GraphQL */ `
-  query ListCyberMondayClicks(
-    $filter: ModelCyberMondayClickFilterInput
-    $limit: Int
-    $nextToken: String
-  ) {
-    listCyberMondayClicks(
-      filter: $filter
-      limit: $limit
-      nextToken: $nextToken
-    ) {
-      items {
-        id
-        object
-        ipAddress
-        country
-        device
         createdAt
         updatedAt
         __typename
@@ -4114,90 +3938,6 @@ export const listClicks = /* GraphQL */ `
     }
   }
 `;
-export const getIndiaClick = /* GraphQL */ `
-  query GetIndiaClick($id: ID!) {
-    getIndiaClick(id: $id) {
-      id
-      courseID
-      page
-      ipAddress
-      country
-      lat
-      long
-      referrer
-      nextPath
-      format
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const listIndiaClicks = /* GraphQL */ `
-  query ListIndiaClicks(
-    $filter: ModelIndiaClickFilterInput
-    $limit: Int
-    $nextToken: String
-  ) {
-    listIndiaClicks(filter: $filter, limit: $limit, nextToken: $nextToken) {
-      items {
-        id
-        courseID
-        page
-        ipAddress
-        country
-        lat
-        long
-        referrer
-        nextPath
-        format
-        createdAt
-        updatedAt
-        __typename
-      }
-      nextToken
-      __typename
-    }
-  }
-`;
-export const getIndiaCourseSearch = /* GraphQL */ `
-  query GetIndiaCourseSearch($id: ID!) {
-    getIndiaCourseSearch(id: $id) {
-      id
-      term
-      ipAddress
-      country
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const listIndiaCourseSearches = /* GraphQL */ `
-  query ListIndiaCourseSearches(
-    $filter: ModelIndiaCourseSearchFilterInput
-    $limit: Int
-    $nextToken: String
-  ) {
-    listIndiaCourseSearches(
-      filter: $filter
-      limit: $limit
-      nextToken: $nextToken
-    ) {
-      items {
-        id
-        term
-        ipAddress
-        country
-        createdAt
-        updatedAt
-        __typename
-      }
-      nextToken
-      __typename
-    }
-  }
-`;
 export const getIndexTemplate = /* GraphQL */ `
   query GetIndexTemplate($id: ID!) {
     getIndexTemplate(id: $id) {
@@ -4429,21 +4169,6 @@ export const getEventTemplate = /* GraphQL */ `
         nextToken
         __typename
       }
-      presentations {
-        nextToken
-        __typename
-      }
-      agenda {
-        id
-        createdAt
-        updatedAt
-        eventAgendaEventId
-        __typename
-      }
-      speakers {
-        nextToken
-        __typename
-      }
       slug
       logo
       clicks {
@@ -4452,7 +4177,6 @@ export const getEventTemplate = /* GraphQL */ `
       }
       createdAt
       updatedAt
-      eventTemplateAgendaId
       __typename
     }
   }
@@ -4477,7 +4201,6 @@ export const listEventTemplates = /* GraphQL */ `
         logo
         createdAt
         updatedAt
-        eventTemplateAgendaId
         __typename
       }
       nextToken
@@ -4505,7 +4228,6 @@ export const getEventPhoto = /* GraphQL */ `
         logo
         createdAt
         updatedAt
-        eventTemplateAgendaId
         __typename
       }
       order
@@ -4581,233 +4303,6 @@ export const listUserEventPhotos = /* GraphQL */ `
     }
   }
 `;
-export const getEventPresentation = /* GraphQL */ `
-  query GetEventPresentation($id: ID!) {
-    getEventPresentation(id: $id) {
-      id
-      presentation
-      hero
-      event {
-        id
-        title
-        startDate
-        endDate
-        description
-        location
-        hero
-        link
-        slug
-        logo
-        createdAt
-        updatedAt
-        eventTemplateAgendaId
-        __typename
-      }
-      createdAt
-      updatedAt
-      eventTemplatePresentationsId
-      __typename
-    }
-  }
-`;
-export const listEventPresentations = /* GraphQL */ `
-  query ListEventPresentations(
-    $filter: ModelEventPresentationFilterInput
-    $limit: Int
-    $nextToken: String
-  ) {
-    listEventPresentations(
-      filter: $filter
-      limit: $limit
-      nextToken: $nextToken
-    ) {
-      items {
-        id
-        presentation
-        hero
-        createdAt
-        updatedAt
-        eventTemplatePresentationsId
-        __typename
-      }
-      nextToken
-      __typename
-    }
-  }
-`;
-export const getEventAgenda = /* GraphQL */ `
-  query GetEventAgenda($id: ID!) {
-    getEventAgenda(id: $id) {
-      id
-      items {
-        nextToken
-        __typename
-      }
-      event {
-        id
-        title
-        startDate
-        endDate
-        description
-        location
-        hero
-        link
-        slug
-        logo
-        createdAt
-        updatedAt
-        eventTemplateAgendaId
-        __typename
-      }
-      createdAt
-      updatedAt
-      eventAgendaEventId
-      __typename
-    }
-  }
-`;
-export const listEventAgenda = /* GraphQL */ `
-  query ListEventAgenda(
-    $filter: ModelEventAgendaFilterInput
-    $limit: Int
-    $nextToken: String
-  ) {
-    listEventAgenda(filter: $filter, limit: $limit, nextToken: $nextToken) {
-      items {
-        id
-        createdAt
-        updatedAt
-        eventAgendaEventId
-        __typename
-      }
-      nextToken
-      __typename
-    }
-  }
-`;
-export const getEventAgendaItem = /* GraphQL */ `
-  query GetEventAgendaItem($id: ID!) {
-    getEventAgendaItem(id: $id) {
-      id
-      title
-      description
-      location
-      type
-      start
-      end
-      speakers {
-        nextToken
-        __typename
-      }
-      agenda {
-        id
-        createdAt
-        updatedAt
-        eventAgendaEventId
-        __typename
-      }
-      createdAt
-      updatedAt
-      eventAgendaItemsId
-      eventSpeakerAgendaItemsId
-      __typename
-    }
-  }
-`;
-export const listEventAgendaItems = /* GraphQL */ `
-  query ListEventAgendaItems(
-    $filter: ModelEventAgendaItemFilterInput
-    $limit: Int
-    $nextToken: String
-  ) {
-    listEventAgendaItems(
-      filter: $filter
-      limit: $limit
-      nextToken: $nextToken
-    ) {
-      items {
-        id
-        title
-        description
-        location
-        type
-        start
-        end
-        createdAt
-        updatedAt
-        eventAgendaItemsId
-        eventSpeakerAgendaItemsId
-        __typename
-      }
-      nextToken
-      __typename
-    }
-  }
-`;
-export const getEventSpeaker = /* GraphQL */ `
-  query GetEventSpeaker($id: ID!) {
-    getEventSpeaker(id: $id) {
-      id
-      name
-      title
-      company
-      email
-      image
-      logo
-      event {
-        id
-        title
-        startDate
-        endDate
-        description
-        location
-        hero
-        link
-        slug
-        logo
-        createdAt
-        updatedAt
-        eventTemplateAgendaId
-        __typename
-      }
-      agendaItems {
-        nextToken
-        __typename
-      }
-      createdAt
-      updatedAt
-      eventTemplateSpeakersId
-      eventAgendaItemSpeakersId
-      __typename
-    }
-  }
-`;
-export const listEventSpeakers = /* GraphQL */ `
-  query ListEventSpeakers(
-    $filter: ModelEventSpeakerFilterInput
-    $limit: Int
-    $nextToken: String
-  ) {
-    listEventSpeakers(filter: $filter, limit: $limit, nextToken: $nextToken) {
-      items {
-        id
-        name
-        title
-        company
-        email
-        image
-        logo
-        createdAt
-        updatedAt
-        eventTemplateSpeakersId
-        eventAgendaItemSpeakersId
-        __typename
-      }
-      nextToken
-      __typename
-    }
-  }
-`;
 export const getEventClick = /* GraphQL */ `
   query GetEventClick($id: ID!) {
     getEventClick(id: $id) {
@@ -4825,7 +4320,6 @@ export const getEventClick = /* GraphQL */ `
         logo
         createdAt
         updatedAt
-        eventTemplateAgendaId
         __typename
       }
       page
@@ -5692,89 +5186,6 @@ export const listAchievements = /* GraphQL */ `
     }
   }
 `;
-export const getTest = /* GraphQL */ `
-  query GetTest($id: ID!) {
-    getTest(id: $id) {
-      id
-      name
-      email
-      totalTasks
-      tasks {
-        nextToken
-        __typename
-      }
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const listTests = /* GraphQL */ `
-  query ListTests(
-    $filter: ModelTestFilterInput
-    $limit: Int
-    $nextToken: String
-  ) {
-    listTests(filter: $filter, limit: $limit, nextToken: $nextToken) {
-      items {
-        id
-        name
-        email
-        totalTasks
-        createdAt
-        updatedAt
-        __typename
-      }
-      nextToken
-      __typename
-    }
-  }
-`;
-export const getTestTask = /* GraphQL */ `
-  query GetTestTask($id: ID!) {
-    getTestTask(id: $id) {
-      id
-      test {
-        id
-        name
-        email
-        totalTasks
-        createdAt
-        updatedAt
-        __typename
-      }
-      task
-      completed
-      completedDate
-      createdAt
-      updatedAt
-      testTasksId
-      __typename
-    }
-  }
-`;
-export const listTestTasks = /* GraphQL */ `
-  query ListTestTasks(
-    $filter: ModelTestTaskFilterInput
-    $limit: Int
-    $nextToken: String
-  ) {
-    listTestTasks(filter: $filter, limit: $limit, nextToken: $nextToken) {
-      items {
-        id
-        task
-        completed
-        completedDate
-        createdAt
-        updatedAt
-        testTasksId
-        __typename
-      }
-      nextToken
-      __typename
-    }
-  }
-`;
 export const getCourseReview = /* GraphQL */ `
   query GetCourseReview($id: ID!) {
     getCourseReview(id: $id) {
@@ -5838,7 +5249,6 @@ export const getCourseReview = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -5920,7 +5330,6 @@ export const getOrder = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -6230,48 +5639,6 @@ export const listLibrarySurveys = /* GraphQL */ `
         id
         company
         options
-        createdAt
-        updatedAt
-        __typename
-      }
-      nextToken
-      __typename
-    }
-  }
-`;
-export const getCyberMondayCode = /* GraphQL */ `
-  query GetCyberMondayCode($id: ID!) {
-    getCyberMondayCode(id: $id) {
-      id
-      code
-      usedBy
-      dayValid
-      dayUsed
-      isUsed
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const listCyberMondayCodes = /* GraphQL */ `
-  query ListCyberMondayCodes(
-    $filter: ModelCyberMondayCodeFilterInput
-    $limit: Int
-    $nextToken: String
-  ) {
-    listCyberMondayCodes(
-      filter: $filter
-      limit: $limit
-      nextToken: $nextToken
-    ) {
-      items {
-        id
-        code
-        usedBy
-        dayValid
-        dayUsed
-        isUsed
         createdAt
         updatedAt
         __typename
@@ -6785,6 +6152,21 @@ export const getOutreachTarget = /* GraphQL */ `
       category
       latitude
       longitude
+      industry
+      spsWebCategory
+      roleCategory
+      employeeCount
+      companyLocation
+      leadState
+      linkedInEmail
+      messageUsed
+      connected
+      messageSent
+      responded
+      followUp
+      leadStatus
+      psMember
+      pipeline
       archived
       createdAt
       updatedAt
@@ -6825,6 +6207,21 @@ export const listOutreachTargets = /* GraphQL */ `
         category
         latitude
         longitude
+        industry
+        spsWebCategory
+        roleCategory
+        employeeCount
+        companyLocation
+        leadState
+        linkedInEmail
+        messageUsed
+        connected
+        messageSent
+        responded
+        followUp
+        leadStatus
+        psMember
+        pipeline
         archived
         createdAt
         updatedAt
@@ -6853,6 +6250,21 @@ export const getOutreachContact = /* GraphQL */ `
       category
       latitude
       longitude
+      industry
+      spsWebCategory
+      roleCategory
+      employeeCount
+      companyLocation
+      leadState
+      linkedInEmail
+      messageUsed
+      connected
+      messageSent
+      responded
+      followUp
+      leadStatus
+      psMember
+      pipeline
       archived
       createdAt
       updatedAt
@@ -6887,6 +6299,21 @@ export const listOutreachContacts = /* GraphQL */ `
         category
         latitude
         longitude
+        industry
+        spsWebCategory
+        roleCategory
+        employeeCount
+        companyLocation
+        leadState
+        linkedInEmail
+        messageUsed
+        connected
+        messageSent
+        responded
+        followUp
+        leadStatus
+        psMember
+        pipeline
         archived
         createdAt
         updatedAt
@@ -7295,7 +6722,6 @@ export const getUserCompletedLessons = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -7515,7 +6941,6 @@ export const getAchievementUsers = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -7604,7 +7029,6 @@ export const getCohortUsers = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -7694,7 +7118,6 @@ export const getUserWishlist = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -8978,7 +8401,6 @@ export const usersByName = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -9041,70 +8463,6 @@ export const usersByEmail = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
-        cmpmFormID
-        cpsFormID
-        savedCourses
-        savedLessons
-        savedArticles
-        source
-        onboardingComplete
-        onboardingCompleteDate
-        totalXp
-        thinkificXp
-        psXp
-        level
-        xpToNextLevel
-        lastLogin
-        dailyStreak
-        allAccess
-        allAccessStartDate
-        allAccessEndDate
-        tourCompleted
-        icpfCmpmFormID
-        pgsfFormID
-        initials
-        createdAt
-        updatedAt
-        userUserXpId
-        __typename
-      }
-      nextToken
-      __typename
-    }
-  }
-`;
-export const usersByCompanyID = /* GraphQL */ `
-  query UsersByCompanyID(
-    $companyID: ID!
-    $sortDirection: ModelSortDirection
-    $filter: ModelUserFilterInput
-    $limit: Int
-    $nextToken: String
-  ) {
-    usersByCompanyID(
-      companyID: $companyID
-      sortDirection: $sortDirection
-      filter: $filter
-      limit: $limit
-      nextToken: $nextToken
-    ) {
-      items {
-        id
-        thinkificId
-        name
-        title
-        company
-        email
-        office
-        bio
-        interests
-        goals
-        cell
-        picture
-        linkedin
-        location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -9811,6 +9169,72 @@ export const lMSModulesBySlug = /* GraphQL */ `
     }
   }
 `;
+export const staffByEmail = /* GraphQL */ `
+  query StaffByEmail(
+    $email: String!
+    $sortDirection: ModelSortDirection
+    $filter: ModelStaffFilterInput
+    $limit: Int
+    $nextToken: String
+  ) {
+    staffByEmail(
+      email: $email
+      sortDirection: $sortDirection
+      filter: $filter
+      limit: $limit
+      nextToken: $nextToken
+    ) {
+      items {
+        id
+        fullName
+        title
+        image
+        linkedIn
+        email
+        departmentId
+        active
+        createdAt
+        updatedAt
+        __typename
+      }
+      nextToken
+      __typename
+    }
+  }
+`;
+export const staffByDepartment = /* GraphQL */ `
+  query StaffByDepartment(
+    $departmentId: ID!
+    $sortDirection: ModelSortDirection
+    $filter: ModelStaffFilterInput
+    $limit: Int
+    $nextToken: String
+  ) {
+    staffByDepartment(
+      departmentId: $departmentId
+      sortDirection: $sortDirection
+      filter: $filter
+      limit: $limit
+      nextToken: $nextToken
+    ) {
+      items {
+        id
+        fullName
+        title
+        image
+        linkedIn
+        email
+        departmentId
+        active
+        createdAt
+        updatedAt
+        __typename
+      }
+      nextToken
+      __typename
+    }
+  }
+`;
 export const trackedCoursesByCustomerIdAndClicks = /* GraphQL */ `
   query TrackedCoursesByCustomerIdAndClicks(
     $customerId: ID!
@@ -9939,41 +9363,6 @@ export const layoutsByLibrary = /* GraphQL */ `
         modules
         createdAt
         updatedAt
-        __typename
-      }
-      nextToken
-      __typename
-    }
-  }
-`;
-export const workshopFormsByEmail = /* GraphQL */ `
-  query WorkshopFormsByEmail(
-    $email: String!
-    $sortDirection: ModelSortDirection
-    $filter: ModelWorkshopFormFilterInput
-    $limit: Int
-    $nextToken: String
-  ) {
-    workshopFormsByEmail(
-      email: $email
-      sortDirection: $sortDirection
-      filter: $filter
-      limit: $limit
-      nextToken: $nextToken
-    ) {
-      items {
-        firstName
-        lastName
-        email
-        phone
-        companyName
-        eventDate
-        audienceSize
-        eventLocation
-        eventDescription
-        id
-        createdOn
-        updatedOn
         __typename
       }
       nextToken
@@ -10783,70 +10172,6 @@ export const abWebhookReceiptsByReceiptDayAndCreatedAt = /* GraphQL */ `
     }
   }
 `;
-export const indiaClicksByCourseID = /* GraphQL */ `
-  query IndiaClicksByCourseID(
-    $courseID: String!
-    $sortDirection: ModelSortDirection
-    $filter: ModelIndiaClickFilterInput
-    $limit: Int
-    $nextToken: String
-  ) {
-    indiaClicksByCourseID(
-      courseID: $courseID
-      sortDirection: $sortDirection
-      filter: $filter
-      limit: $limit
-      nextToken: $nextToken
-    ) {
-      items {
-        id
-        courseID
-        page
-        ipAddress
-        country
-        lat
-        long
-        referrer
-        nextPath
-        format
-        createdAt
-        updatedAt
-        __typename
-      }
-      nextToken
-      __typename
-    }
-  }
-`;
-export const indiaCourseSearchesByTerm = /* GraphQL */ `
-  query IndiaCourseSearchesByTerm(
-    $term: String!
-    $sortDirection: ModelSortDirection
-    $filter: ModelIndiaCourseSearchFilterInput
-    $limit: Int
-    $nextToken: String
-  ) {
-    indiaCourseSearchesByTerm(
-      term: $term
-      sortDirection: $sortDirection
-      filter: $filter
-      limit: $limit
-      nextToken: $nextToken
-    ) {
-      items {
-        id
-        term
-        ipAddress
-        country
-        createdAt
-        updatedAt
-        __typename
-      }
-      nextToken
-      __typename
-    }
-  }
-`;
 export const indexTemplatesBySlug = /* GraphQL */ `
   query IndexTemplatesBySlug(
     $slug: String!
@@ -11045,7 +10370,6 @@ export const eventTemplatesBySlug = /* GraphQL */ `
         logo
         createdAt
         updatedAt
-        eventTemplateAgendaId
         __typename
       }
       nextToken
@@ -11483,35 +10807,6 @@ export const purchasesByEmail = /* GraphQL */ `
         paymentLast4
         printfulConfirmed
         printfulOrderId
-        createdAt
-        updatedAt
-        __typename
-      }
-      nextToken
-      __typename
-    }
-  }
-`;
-export const testsByEmail = /* GraphQL */ `
-  query TestsByEmail(
-    $email: String!
-    $sortDirection: ModelSortDirection
-    $filter: ModelTestFilterInput
-    $limit: Int
-    $nextToken: String
-  ) {
-    testsByEmail(
-      email: $email
-      sortDirection: $sortDirection
-      filter: $filter
-      limit: $limit
-      nextToken: $nextToken
-    ) {
-      items {
-        id
-        name
-        email
-        totalTasks
         createdAt
         updatedAt
         __typename
@@ -12387,6 +11682,21 @@ export const outreachTargetsByCampaign = /* GraphQL */ `
         category
         latitude
         longitude
+        industry
+        spsWebCategory
+        roleCategory
+        employeeCount
+        companyLocation
+        leadState
+        linkedInEmail
+        messageUsed
+        connected
+        messageSent
+        responded
+        followUp
+        leadStatus
+        psMember
+        pipeline
         archived
         createdAt
         updatedAt
@@ -12430,6 +11740,21 @@ export const outreachContactsByTarget = /* GraphQL */ `
         category
         latitude
         longitude
+        industry
+        spsWebCategory
+        roleCategory
+        employeeCount
+        companyLocation
+        leadState
+        linkedInEmail
+        messageUsed
+        connected
+        messageSent
+        responded
+        followUp
+        leadStatus
+        psMember
+        pipeline
         archived
         createdAt
         updatedAt

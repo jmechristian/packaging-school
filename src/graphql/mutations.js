@@ -1255,84 +1255,6 @@ export const deleteAPS2025MediaItem = /* GraphQL */ `
     }
   }
 `;
-export const createCompany = /* GraphQL */ `
-  mutation CreateCompany(
-    $input: CreateCompanyInput!
-    $condition: ModelCompanyConditionInput
-  ) {
-    createCompany(input: $input, condition: $condition) {
-      id
-      name
-      Employees {
-        nextToken
-        __typename
-      }
-      website
-      email
-      phone
-      street_1
-      street_2
-      city
-      state
-      zip
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const updateCompany = /* GraphQL */ `
-  mutation UpdateCompany(
-    $input: UpdateCompanyInput!
-    $condition: ModelCompanyConditionInput
-  ) {
-    updateCompany(input: $input, condition: $condition) {
-      id
-      name
-      Employees {
-        nextToken
-        __typename
-      }
-      website
-      email
-      phone
-      street_1
-      street_2
-      city
-      state
-      zip
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const deleteCompany = /* GraphQL */ `
-  mutation DeleteCompany(
-    $input: DeleteCompanyInput!
-    $condition: ModelCompanyConditionInput
-  ) {
-    deleteCompany(input: $input, condition: $condition) {
-      id
-      name
-      Employees {
-        nextToken
-        __typename
-      }
-      website
-      email
-      phone
-      street_1
-      street_2
-      city
-      state
-      zip
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
 export const createUser = /* GraphQL */ `
   mutation CreateUser(
     $input: CreateUserInput!
@@ -1353,7 +1275,6 @@ export const createUser = /* GraphQL */ `
       picture
       linkedin
       location
-      companyID
       cmpmFormID
       cmpmForm {
         id
@@ -1610,7 +1531,6 @@ export const updateUser = /* GraphQL */ `
       picture
       linkedin
       location
-      companyID
       cmpmFormID
       cmpmForm {
         id
@@ -1867,7 +1787,6 @@ export const deleteUser = /* GraphQL */ `
       picture
       linkedin
       location
-      companyID
       cmpmFormID
       cmpmForm {
         id
@@ -2126,7 +2045,6 @@ export const createUserXp = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -2191,7 +2109,6 @@ export const updateUserXp = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -2256,7 +2173,6 @@ export const deleteUserXp = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -2537,7 +2453,6 @@ export const createLearningPathProgress = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -2618,7 +2533,6 @@ export const updateLearningPathProgress = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -2699,7 +2613,6 @@ export const deleteLearningPathProgress = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -3398,7 +3311,6 @@ export const createCMPMForm = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -3480,7 +3392,6 @@ export const updateCMPMForm = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -3562,7 +3473,6 @@ export const deleteCMPMForm = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -3644,7 +3554,6 @@ export const createIcpfCmpmForm = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -3742,7 +3651,6 @@ export const updateIcpfCmpmForm = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -3840,7 +3748,6 @@ export const deleteIcpfCmpmForm = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -3938,7 +3845,6 @@ export const createPgsfForm = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -4038,7 +3944,6 @@ export const updatePgsfForm = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -4138,7 +4043,6 @@ export const deletePgsfForm = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -4238,7 +4142,6 @@ export const createCPSForm = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -4322,7 +4225,6 @@ export const updateCPSForm = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -4406,7 +4308,6 @@ export const deleteCPSForm = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -5185,10 +5086,6 @@ export const createLMSModule = /* GraphQL */ `
       subheadline
       objectives
       mediaType
-      slides {
-        nextToken
-        __typename
-      }
       media
       quiz {
         id
@@ -5237,10 +5134,6 @@ export const updateLMSModule = /* GraphQL */ `
       subheadline
       objectives
       mediaType
-      slides {
-        nextToken
-        __typename
-      }
       media
       quiz {
         id
@@ -5289,10 +5182,6 @@ export const deleteLMSModule = /* GraphQL */ `
       subheadline
       objectives
       mediaType
-      slides {
-        nextToken
-        __typename
-      }
       media
       quiz {
         id
@@ -5551,54 +5440,6 @@ export const deleteObjective = /* GraphQL */ `
     }
   }
 `;
-export const createSlide = /* GraphQL */ `
-  mutation CreateSlide(
-    $input: CreateSlideInput!
-    $condition: ModelSlideConditionInput
-  ) {
-    createSlide(input: $input, condition: $condition) {
-      id
-      slideSource
-      description
-      createdAt
-      updatedAt
-      lMSModuleSlidesId
-      __typename
-    }
-  }
-`;
-export const updateSlide = /* GraphQL */ `
-  mutation UpdateSlide(
-    $input: UpdateSlideInput!
-    $condition: ModelSlideConditionInput
-  ) {
-    updateSlide(input: $input, condition: $condition) {
-      id
-      slideSource
-      description
-      createdAt
-      updatedAt
-      lMSModuleSlidesId
-      __typename
-    }
-  }
-`;
-export const deleteSlide = /* GraphQL */ `
-  mutation DeleteSlide(
-    $input: DeleteSlideInput!
-    $condition: ModelSlideConditionInput
-  ) {
-    deleteSlide(input: $input, condition: $condition) {
-      id
-      slideSource
-      description
-      createdAt
-      updatedAt
-      lMSModuleSlidesId
-      __typename
-    }
-  }
-`;
 export const createTimestamp = /* GraphQL */ `
   mutation CreateTimestamp(
     $input: CreateTimestampInput!
@@ -5655,6 +5496,9 @@ export const createStaff = /* GraphQL */ `
       title
       image
       linkedIn
+      email
+      departmentId
+      active
       createdAt
       updatedAt
       __typename
@@ -5672,6 +5516,9 @@ export const updateStaff = /* GraphQL */ `
       title
       image
       linkedIn
+      email
+      departmentId
+      active
       createdAt
       updatedAt
       __typename
@@ -5689,6 +5536,9 @@ export const deleteStaff = /* GraphQL */ `
       title
       image
       linkedIn
+      email
+      departmentId
+      active
       createdAt
       updatedAt
       __typename
@@ -6394,72 +6244,6 @@ export const deleteTestimonial = /* GraphQL */ `
     }
   }
 `;
-export const createWorkshopForm = /* GraphQL */ `
-  mutation CreateWorkshopForm(
-    $input: CreateWorkshopFormInput!
-    $condition: ModelWorkshopFormConditionInput
-  ) {
-    createWorkshopForm(input: $input, condition: $condition) {
-      firstName
-      lastName
-      email
-      phone
-      companyName
-      eventDate
-      audienceSize
-      eventLocation
-      eventDescription
-      id
-      createdOn
-      updatedOn
-      __typename
-    }
-  }
-`;
-export const updateWorkshopForm = /* GraphQL */ `
-  mutation UpdateWorkshopForm(
-    $input: UpdateWorkshopFormInput!
-    $condition: ModelWorkshopFormConditionInput
-  ) {
-    updateWorkshopForm(input: $input, condition: $condition) {
-      firstName
-      lastName
-      email
-      phone
-      companyName
-      eventDate
-      audienceSize
-      eventLocation
-      eventDescription
-      id
-      createdOn
-      updatedOn
-      __typename
-    }
-  }
-`;
-export const deleteWorkshopForm = /* GraphQL */ `
-  mutation DeleteWorkshopForm(
-    $input: DeleteWorkshopFormInput!
-    $condition: ModelWorkshopFormConditionInput
-  ) {
-    deleteWorkshopForm(input: $input, condition: $condition) {
-      firstName
-      lastName
-      email
-      phone
-      companyName
-      eventDate
-      audienceSize
-      eventLocation
-      eventDescription
-      id
-      createdOn
-      updatedOn
-      __typename
-    }
-  }
-`;
 export const createCourseClick = /* GraphQL */ `
   mutation CreateCourseClick(
     $input: CreateCourseClickInput!
@@ -6682,57 +6466,6 @@ export const deleteCourseSearch = /* GraphQL */ `
       term
       ipAddress
       country
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const createCyberMondayClick = /* GraphQL */ `
-  mutation CreateCyberMondayClick(
-    $input: CreateCyberMondayClickInput!
-    $condition: ModelCyberMondayClickConditionInput
-  ) {
-    createCyberMondayClick(input: $input, condition: $condition) {
-      id
-      object
-      ipAddress
-      country
-      device
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const updateCyberMondayClick = /* GraphQL */ `
-  mutation UpdateCyberMondayClick(
-    $input: UpdateCyberMondayClickInput!
-    $condition: ModelCyberMondayClickConditionInput
-  ) {
-    updateCyberMondayClick(input: $input, condition: $condition) {
-      id
-      object
-      ipAddress
-      country
-      device
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const deleteCyberMondayClick = /* GraphQL */ `
-  mutation DeleteCyberMondayClick(
-    $input: DeleteCyberMondayClickInput!
-    $condition: ModelCyberMondayClickConditionInput
-  ) {
-    deleteCyberMondayClick(input: $input, condition: $condition) {
-      id
-      object
-      ipAddress
-      country
-      device
       createdAt
       updatedAt
       __typename
@@ -7252,120 +6985,6 @@ export const deleteClick = /* GraphQL */ `
     }
   }
 `;
-export const createIndiaClick = /* GraphQL */ `
-  mutation CreateIndiaClick(
-    $input: CreateIndiaClickInput!
-    $condition: ModelIndiaClickConditionInput
-  ) {
-    createIndiaClick(input: $input, condition: $condition) {
-      id
-      courseID
-      page
-      ipAddress
-      country
-      lat
-      long
-      referrer
-      nextPath
-      format
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const updateIndiaClick = /* GraphQL */ `
-  mutation UpdateIndiaClick(
-    $input: UpdateIndiaClickInput!
-    $condition: ModelIndiaClickConditionInput
-  ) {
-    updateIndiaClick(input: $input, condition: $condition) {
-      id
-      courseID
-      page
-      ipAddress
-      country
-      lat
-      long
-      referrer
-      nextPath
-      format
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const deleteIndiaClick = /* GraphQL */ `
-  mutation DeleteIndiaClick(
-    $input: DeleteIndiaClickInput!
-    $condition: ModelIndiaClickConditionInput
-  ) {
-    deleteIndiaClick(input: $input, condition: $condition) {
-      id
-      courseID
-      page
-      ipAddress
-      country
-      lat
-      long
-      referrer
-      nextPath
-      format
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const createIndiaCourseSearch = /* GraphQL */ `
-  mutation CreateIndiaCourseSearch(
-    $input: CreateIndiaCourseSearchInput!
-    $condition: ModelIndiaCourseSearchConditionInput
-  ) {
-    createIndiaCourseSearch(input: $input, condition: $condition) {
-      id
-      term
-      ipAddress
-      country
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const updateIndiaCourseSearch = /* GraphQL */ `
-  mutation UpdateIndiaCourseSearch(
-    $input: UpdateIndiaCourseSearchInput!
-    $condition: ModelIndiaCourseSearchConditionInput
-  ) {
-    updateIndiaCourseSearch(input: $input, condition: $condition) {
-      id
-      term
-      ipAddress
-      country
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const deleteIndiaCourseSearch = /* GraphQL */ `
-  mutation DeleteIndiaCourseSearch(
-    $input: DeleteIndiaCourseSearchInput!
-    $condition: ModelIndiaCourseSearchConditionInput
-  ) {
-    deleteIndiaCourseSearch(input: $input, condition: $condition) {
-      id
-      term
-      ipAddress
-      country
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
 export const createIndexTemplate = /* GraphQL */ `
   mutation CreateIndexTemplate(
     $input: CreateIndexTemplateInput!
@@ -7723,21 +7342,6 @@ export const createEventTemplate = /* GraphQL */ `
         nextToken
         __typename
       }
-      presentations {
-        nextToken
-        __typename
-      }
-      agenda {
-        id
-        createdAt
-        updatedAt
-        eventAgendaEventId
-        __typename
-      }
-      speakers {
-        nextToken
-        __typename
-      }
       slug
       logo
       clicks {
@@ -7746,7 +7350,6 @@ export const createEventTemplate = /* GraphQL */ `
       }
       createdAt
       updatedAt
-      eventTemplateAgendaId
       __typename
     }
   }
@@ -7769,21 +7372,6 @@ export const updateEventTemplate = /* GraphQL */ `
         nextToken
         __typename
       }
-      presentations {
-        nextToken
-        __typename
-      }
-      agenda {
-        id
-        createdAt
-        updatedAt
-        eventAgendaEventId
-        __typename
-      }
-      speakers {
-        nextToken
-        __typename
-      }
       slug
       logo
       clicks {
@@ -7792,7 +7380,6 @@ export const updateEventTemplate = /* GraphQL */ `
       }
       createdAt
       updatedAt
-      eventTemplateAgendaId
       __typename
     }
   }
@@ -7815,21 +7402,6 @@ export const deleteEventTemplate = /* GraphQL */ `
         nextToken
         __typename
       }
-      presentations {
-        nextToken
-        __typename
-      }
-      agenda {
-        id
-        createdAt
-        updatedAt
-        eventAgendaEventId
-        __typename
-      }
-      speakers {
-        nextToken
-        __typename
-      }
       slug
       logo
       clicks {
@@ -7838,7 +7410,6 @@ export const deleteEventTemplate = /* GraphQL */ `
       }
       createdAt
       updatedAt
-      eventTemplateAgendaId
       __typename
     }
   }
@@ -7866,7 +7437,6 @@ export const createEventPhoto = /* GraphQL */ `
         logo
         createdAt
         updatedAt
-        eventTemplateAgendaId
         __typename
       }
       order
@@ -7900,7 +7470,6 @@ export const updateEventPhoto = /* GraphQL */ `
         logo
         createdAt
         updatedAt
-        eventTemplateAgendaId
         __typename
       }
       order
@@ -7934,7 +7503,6 @@ export const deleteEventPhoto = /* GraphQL */ `
         logo
         createdAt
         updatedAt
-        eventTemplateAgendaId
         __typename
       }
       order
@@ -8005,423 +7573,6 @@ export const deleteUserEventPhoto = /* GraphQL */ `
     }
   }
 `;
-export const createEventPresentation = /* GraphQL */ `
-  mutation CreateEventPresentation(
-    $input: CreateEventPresentationInput!
-    $condition: ModelEventPresentationConditionInput
-  ) {
-    createEventPresentation(input: $input, condition: $condition) {
-      id
-      presentation
-      hero
-      event {
-        id
-        title
-        startDate
-        endDate
-        description
-        location
-        hero
-        link
-        slug
-        logo
-        createdAt
-        updatedAt
-        eventTemplateAgendaId
-        __typename
-      }
-      createdAt
-      updatedAt
-      eventTemplatePresentationsId
-      __typename
-    }
-  }
-`;
-export const updateEventPresentation = /* GraphQL */ `
-  mutation UpdateEventPresentation(
-    $input: UpdateEventPresentationInput!
-    $condition: ModelEventPresentationConditionInput
-  ) {
-    updateEventPresentation(input: $input, condition: $condition) {
-      id
-      presentation
-      hero
-      event {
-        id
-        title
-        startDate
-        endDate
-        description
-        location
-        hero
-        link
-        slug
-        logo
-        createdAt
-        updatedAt
-        eventTemplateAgendaId
-        __typename
-      }
-      createdAt
-      updatedAt
-      eventTemplatePresentationsId
-      __typename
-    }
-  }
-`;
-export const deleteEventPresentation = /* GraphQL */ `
-  mutation DeleteEventPresentation(
-    $input: DeleteEventPresentationInput!
-    $condition: ModelEventPresentationConditionInput
-  ) {
-    deleteEventPresentation(input: $input, condition: $condition) {
-      id
-      presentation
-      hero
-      event {
-        id
-        title
-        startDate
-        endDate
-        description
-        location
-        hero
-        link
-        slug
-        logo
-        createdAt
-        updatedAt
-        eventTemplateAgendaId
-        __typename
-      }
-      createdAt
-      updatedAt
-      eventTemplatePresentationsId
-      __typename
-    }
-  }
-`;
-export const createEventAgenda = /* GraphQL */ `
-  mutation CreateEventAgenda(
-    $input: CreateEventAgendaInput!
-    $condition: ModelEventAgendaConditionInput
-  ) {
-    createEventAgenda(input: $input, condition: $condition) {
-      id
-      items {
-        nextToken
-        __typename
-      }
-      event {
-        id
-        title
-        startDate
-        endDate
-        description
-        location
-        hero
-        link
-        slug
-        logo
-        createdAt
-        updatedAt
-        eventTemplateAgendaId
-        __typename
-      }
-      createdAt
-      updatedAt
-      eventAgendaEventId
-      __typename
-    }
-  }
-`;
-export const updateEventAgenda = /* GraphQL */ `
-  mutation UpdateEventAgenda(
-    $input: UpdateEventAgendaInput!
-    $condition: ModelEventAgendaConditionInput
-  ) {
-    updateEventAgenda(input: $input, condition: $condition) {
-      id
-      items {
-        nextToken
-        __typename
-      }
-      event {
-        id
-        title
-        startDate
-        endDate
-        description
-        location
-        hero
-        link
-        slug
-        logo
-        createdAt
-        updatedAt
-        eventTemplateAgendaId
-        __typename
-      }
-      createdAt
-      updatedAt
-      eventAgendaEventId
-      __typename
-    }
-  }
-`;
-export const deleteEventAgenda = /* GraphQL */ `
-  mutation DeleteEventAgenda(
-    $input: DeleteEventAgendaInput!
-    $condition: ModelEventAgendaConditionInput
-  ) {
-    deleteEventAgenda(input: $input, condition: $condition) {
-      id
-      items {
-        nextToken
-        __typename
-      }
-      event {
-        id
-        title
-        startDate
-        endDate
-        description
-        location
-        hero
-        link
-        slug
-        logo
-        createdAt
-        updatedAt
-        eventTemplateAgendaId
-        __typename
-      }
-      createdAt
-      updatedAt
-      eventAgendaEventId
-      __typename
-    }
-  }
-`;
-export const createEventAgendaItem = /* GraphQL */ `
-  mutation CreateEventAgendaItem(
-    $input: CreateEventAgendaItemInput!
-    $condition: ModelEventAgendaItemConditionInput
-  ) {
-    createEventAgendaItem(input: $input, condition: $condition) {
-      id
-      title
-      description
-      location
-      type
-      start
-      end
-      speakers {
-        nextToken
-        __typename
-      }
-      agenda {
-        id
-        createdAt
-        updatedAt
-        eventAgendaEventId
-        __typename
-      }
-      createdAt
-      updatedAt
-      eventAgendaItemsId
-      eventSpeakerAgendaItemsId
-      __typename
-    }
-  }
-`;
-export const updateEventAgendaItem = /* GraphQL */ `
-  mutation UpdateEventAgendaItem(
-    $input: UpdateEventAgendaItemInput!
-    $condition: ModelEventAgendaItemConditionInput
-  ) {
-    updateEventAgendaItem(input: $input, condition: $condition) {
-      id
-      title
-      description
-      location
-      type
-      start
-      end
-      speakers {
-        nextToken
-        __typename
-      }
-      agenda {
-        id
-        createdAt
-        updatedAt
-        eventAgendaEventId
-        __typename
-      }
-      createdAt
-      updatedAt
-      eventAgendaItemsId
-      eventSpeakerAgendaItemsId
-      __typename
-    }
-  }
-`;
-export const deleteEventAgendaItem = /* GraphQL */ `
-  mutation DeleteEventAgendaItem(
-    $input: DeleteEventAgendaItemInput!
-    $condition: ModelEventAgendaItemConditionInput
-  ) {
-    deleteEventAgendaItem(input: $input, condition: $condition) {
-      id
-      title
-      description
-      location
-      type
-      start
-      end
-      speakers {
-        nextToken
-        __typename
-      }
-      agenda {
-        id
-        createdAt
-        updatedAt
-        eventAgendaEventId
-        __typename
-      }
-      createdAt
-      updatedAt
-      eventAgendaItemsId
-      eventSpeakerAgendaItemsId
-      __typename
-    }
-  }
-`;
-export const createEventSpeaker = /* GraphQL */ `
-  mutation CreateEventSpeaker(
-    $input: CreateEventSpeakerInput!
-    $condition: ModelEventSpeakerConditionInput
-  ) {
-    createEventSpeaker(input: $input, condition: $condition) {
-      id
-      name
-      title
-      company
-      email
-      image
-      logo
-      event {
-        id
-        title
-        startDate
-        endDate
-        description
-        location
-        hero
-        link
-        slug
-        logo
-        createdAt
-        updatedAt
-        eventTemplateAgendaId
-        __typename
-      }
-      agendaItems {
-        nextToken
-        __typename
-      }
-      createdAt
-      updatedAt
-      eventTemplateSpeakersId
-      eventAgendaItemSpeakersId
-      __typename
-    }
-  }
-`;
-export const updateEventSpeaker = /* GraphQL */ `
-  mutation UpdateEventSpeaker(
-    $input: UpdateEventSpeakerInput!
-    $condition: ModelEventSpeakerConditionInput
-  ) {
-    updateEventSpeaker(input: $input, condition: $condition) {
-      id
-      name
-      title
-      company
-      email
-      image
-      logo
-      event {
-        id
-        title
-        startDate
-        endDate
-        description
-        location
-        hero
-        link
-        slug
-        logo
-        createdAt
-        updatedAt
-        eventTemplateAgendaId
-        __typename
-      }
-      agendaItems {
-        nextToken
-        __typename
-      }
-      createdAt
-      updatedAt
-      eventTemplateSpeakersId
-      eventAgendaItemSpeakersId
-      __typename
-    }
-  }
-`;
-export const deleteEventSpeaker = /* GraphQL */ `
-  mutation DeleteEventSpeaker(
-    $input: DeleteEventSpeakerInput!
-    $condition: ModelEventSpeakerConditionInput
-  ) {
-    deleteEventSpeaker(input: $input, condition: $condition) {
-      id
-      name
-      title
-      company
-      email
-      image
-      logo
-      event {
-        id
-        title
-        startDate
-        endDate
-        description
-        location
-        hero
-        link
-        slug
-        logo
-        createdAt
-        updatedAt
-        eventTemplateAgendaId
-        __typename
-      }
-      agendaItems {
-        nextToken
-        __typename
-      }
-      createdAt
-      updatedAt
-      eventTemplateSpeakersId
-      eventAgendaItemSpeakersId
-      __typename
-    }
-  }
-`;
 export const createEventClick = /* GraphQL */ `
   mutation CreateEventClick(
     $input: CreateEventClickInput!
@@ -8442,7 +7593,6 @@ export const createEventClick = /* GraphQL */ `
         logo
         createdAt
         updatedAt
-        eventTemplateAgendaId
         __typename
       }
       page
@@ -8479,7 +7629,6 @@ export const updateEventClick = /* GraphQL */ `
         logo
         createdAt
         updatedAt
-        eventTemplateAgendaId
         __typename
       }
       page
@@ -8516,7 +7665,6 @@ export const deleteEventClick = /* GraphQL */ `
         logo
         createdAt
         updatedAt
-        eventTemplateAgendaId
         __typename
       }
       page
@@ -9688,144 +8836,6 @@ export const deleteAchievement = /* GraphQL */ `
     }
   }
 `;
-export const createTest = /* GraphQL */ `
-  mutation CreateTest(
-    $input: CreateTestInput!
-    $condition: ModelTestConditionInput
-  ) {
-    createTest(input: $input, condition: $condition) {
-      id
-      name
-      email
-      totalTasks
-      tasks {
-        nextToken
-        __typename
-      }
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const updateTest = /* GraphQL */ `
-  mutation UpdateTest(
-    $input: UpdateTestInput!
-    $condition: ModelTestConditionInput
-  ) {
-    updateTest(input: $input, condition: $condition) {
-      id
-      name
-      email
-      totalTasks
-      tasks {
-        nextToken
-        __typename
-      }
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const deleteTest = /* GraphQL */ `
-  mutation DeleteTest(
-    $input: DeleteTestInput!
-    $condition: ModelTestConditionInput
-  ) {
-    deleteTest(input: $input, condition: $condition) {
-      id
-      name
-      email
-      totalTasks
-      tasks {
-        nextToken
-        __typename
-      }
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const createTestTask = /* GraphQL */ `
-  mutation CreateTestTask(
-    $input: CreateTestTaskInput!
-    $condition: ModelTestTaskConditionInput
-  ) {
-    createTestTask(input: $input, condition: $condition) {
-      id
-      test {
-        id
-        name
-        email
-        totalTasks
-        createdAt
-        updatedAt
-        __typename
-      }
-      task
-      completed
-      completedDate
-      createdAt
-      updatedAt
-      testTasksId
-      __typename
-    }
-  }
-`;
-export const updateTestTask = /* GraphQL */ `
-  mutation UpdateTestTask(
-    $input: UpdateTestTaskInput!
-    $condition: ModelTestTaskConditionInput
-  ) {
-    updateTestTask(input: $input, condition: $condition) {
-      id
-      test {
-        id
-        name
-        email
-        totalTasks
-        createdAt
-        updatedAt
-        __typename
-      }
-      task
-      completed
-      completedDate
-      createdAt
-      updatedAt
-      testTasksId
-      __typename
-    }
-  }
-`;
-export const deleteTestTask = /* GraphQL */ `
-  mutation DeleteTestTask(
-    $input: DeleteTestTaskInput!
-    $condition: ModelTestTaskConditionInput
-  ) {
-    deleteTestTask(input: $input, condition: $condition) {
-      id
-      test {
-        id
-        name
-        email
-        totalTasks
-        createdAt
-        updatedAt
-        __typename
-      }
-      task
-      completed
-      completedDate
-      createdAt
-      updatedAt
-      testTasksId
-      __typename
-    }
-  }
-`;
 export const createCourseReview = /* GraphQL */ `
   mutation CreateCourseReview(
     $input: CreateCourseReviewInput!
@@ -9892,7 +8902,6 @@ export const createCourseReview = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -9995,7 +9004,6 @@ export const updateCourseReview = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -10098,7 +9106,6 @@ export const deleteCourseReview = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -10159,7 +9166,6 @@ export const createOrder = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -10232,7 +9238,6 @@ export const updateOrder = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -10305,7 +9310,6 @@ export const deleteOrder = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -10717,60 +9721,6 @@ export const deleteLibrarySurvey = /* GraphQL */ `
       id
       company
       options
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const createCyberMondayCode = /* GraphQL */ `
-  mutation CreateCyberMondayCode(
-    $input: CreateCyberMondayCodeInput!
-    $condition: ModelCyberMondayCodeConditionInput
-  ) {
-    createCyberMondayCode(input: $input, condition: $condition) {
-      id
-      code
-      usedBy
-      dayValid
-      dayUsed
-      isUsed
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const updateCyberMondayCode = /* GraphQL */ `
-  mutation UpdateCyberMondayCode(
-    $input: UpdateCyberMondayCodeInput!
-    $condition: ModelCyberMondayCodeConditionInput
-  ) {
-    updateCyberMondayCode(input: $input, condition: $condition) {
-      id
-      code
-      usedBy
-      dayValid
-      dayUsed
-      isUsed
-      createdAt
-      updatedAt
-      __typename
-    }
-  }
-`;
-export const deleteCyberMondayCode = /* GraphQL */ `
-  mutation DeleteCyberMondayCode(
-    $input: DeleteCyberMondayCodeInput!
-    $condition: ModelCyberMondayCodeConditionInput
-  ) {
-    deleteCyberMondayCode(input: $input, condition: $condition) {
-      id
-      code
-      usedBy
-      dayValid
-      dayUsed
-      isUsed
       createdAt
       updatedAt
       __typename
@@ -11441,6 +10391,21 @@ export const createOutreachTarget = /* GraphQL */ `
       category
       latitude
       longitude
+      industry
+      spsWebCategory
+      roleCategory
+      employeeCount
+      companyLocation
+      leadState
+      linkedInEmail
+      messageUsed
+      connected
+      messageSent
+      responded
+      followUp
+      leadStatus
+      psMember
+      pipeline
       archived
       createdAt
       updatedAt
@@ -11479,6 +10444,21 @@ export const updateOutreachTarget = /* GraphQL */ `
       category
       latitude
       longitude
+      industry
+      spsWebCategory
+      roleCategory
+      employeeCount
+      companyLocation
+      leadState
+      linkedInEmail
+      messageUsed
+      connected
+      messageSent
+      responded
+      followUp
+      leadStatus
+      psMember
+      pipeline
       archived
       createdAt
       updatedAt
@@ -11517,6 +10497,21 @@ export const deleteOutreachTarget = /* GraphQL */ `
       category
       latitude
       longitude
+      industry
+      spsWebCategory
+      roleCategory
+      employeeCount
+      companyLocation
+      leadState
+      linkedInEmail
+      messageUsed
+      connected
+      messageSent
+      responded
+      followUp
+      leadStatus
+      psMember
+      pipeline
       archived
       createdAt
       updatedAt
@@ -11545,6 +10540,21 @@ export const createOutreachContact = /* GraphQL */ `
       category
       latitude
       longitude
+      industry
+      spsWebCategory
+      roleCategory
+      employeeCount
+      companyLocation
+      leadState
+      linkedInEmail
+      messageUsed
+      connected
+      messageSent
+      responded
+      followUp
+      leadStatus
+      psMember
+      pipeline
       archived
       createdAt
       updatedAt
@@ -11573,6 +10583,21 @@ export const updateOutreachContact = /* GraphQL */ `
       category
       latitude
       longitude
+      industry
+      spsWebCategory
+      roleCategory
+      employeeCount
+      companyLocation
+      leadState
+      linkedInEmail
+      messageUsed
+      connected
+      messageSent
+      responded
+      followUp
+      leadStatus
+      psMember
+      pipeline
       archived
       createdAt
       updatedAt
@@ -11601,6 +10626,21 @@ export const deleteOutreachContact = /* GraphQL */ `
       category
       latitude
       longitude
+      industry
+      spsWebCategory
+      roleCategory
+      employeeCount
+      companyLocation
+      leadState
+      linkedInEmail
+      messageUsed
+      connected
+      messageSent
+      responded
+      followUp
+      leadStatus
+      psMember
+      pipeline
       archived
       createdAt
       updatedAt
@@ -12370,7 +11410,6 @@ export const createUserCompletedLessons = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -12467,7 +11506,6 @@ export const updateUserCompletedLessons = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -12564,7 +11602,6 @@ export const deleteUserCompletedLessons = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -12931,7 +11968,6 @@ export const createAchievementUsers = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -12999,7 +12035,6 @@ export const updateAchievementUsers = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -13067,7 +12102,6 @@ export const deleteAchievementUsers = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -13135,7 +12169,6 @@ export const createCohortUsers = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -13208,7 +12241,6 @@ export const updateCohortUsers = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -13281,7 +12313,6 @@ export const deleteCohortUsers = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -13354,7 +12385,6 @@ export const createUserWishlist = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -13453,7 +12483,6 @@ export const updateUserWishlist = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses
@@ -13552,7 +12581,6 @@ export const deleteUserWishlist = /* GraphQL */ `
         picture
         linkedin
         location
-        companyID
         cmpmFormID
         cpsFormID
         savedCourses

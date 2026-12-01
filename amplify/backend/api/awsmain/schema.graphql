@@ -260,20 +260,6 @@ type APS2025MediaItem @model @auth(rules: [{ allow: public }]) {
   uploadedBy: String
 }
 
-type Company @model @auth(rules: [{ allow: public }]) {
-  id: ID!
-  name: String!
-  Employees: [User] @hasMany(indexName: "userByCompany", fields: ["id"])
-  website: String
-  email: String
-  phone: String
-  street_1: String
-  street_2: String
-  city: String
-  state: String
-  zip: String
-}
-
 # User //////////
 
 type User @model @auth(rules: [{ allow: public }]) {
@@ -291,7 +277,6 @@ type User @model @auth(rules: [{ allow: public }]) {
   picture: String
   linkedin: String
   location: String
-  companyID: ID @index(name: "userByCompany")
   cmpmFormID: ID
   cmpmForm: CMPMForm @hasOne(fields: ["cmpmFormID"])
   cpsFormID: ID
@@ -749,7 +734,6 @@ type LMSModule @model @auth(rules: [{ allow: public }]) {
   subheadline: String
   objectives: [String]
   mediaType: MediaType
-  slides: [Slide] @hasMany
   media: String
   quiz: LMSQuiz @hasOne
   content: String
@@ -786,12 +770,6 @@ type Objective @model @auth(rules: [{ allow: public }]) {
   completed: Boolean
 }
 
-type Slide @model @auth(rules: [{ allow: public }]) {
-  id: ID!
-  slideSource: String!
-  description: String
-}
-
 # type LessonVideo @model @auth(rules: [{ allow: public }]) {
 #   id: ID!
 #   timestamps: [Timestamp] @hasMany
@@ -813,9 +791,11 @@ type Staff @model @auth(rules: [{ allow: public }]) {
   title: String!
   image: String!
   linkedIn: String
+  email: String @index(name: "staffByEmail", queryField: "staffByEmail")
+  departmentId: ID
+    @index(name: "staffByDepartment", queryField: "staffByDepartment")
+  active: Boolean
 }
-
-######### Library #########
 
 ######### Customer #########
 
@@ -920,22 +900,6 @@ type Testimonial @model @auth(rules: [{ allow: public }]) {
   video: String
 }
 
-######### Forms #########
-
-type WorkshopForm
-  @model(timestamps: { createdAt: "createdOn", updatedAt: "updatedOn" })
-  @auth(rules: [{ allow: public }]) {
-  firstName: String!
-  lastName: String!
-  email: String! @index(name: "workshopFormByEmail")
-  phone: String
-  companyName: String
-  eventDate: String
-  audienceSize: String
-  eventLocation: String
-  eventDescription: String
-}
-
 ######### Tracking #########
 
 type CourseClick @model @auth(rules: [{ allow: public }]) {
@@ -976,14 +940,6 @@ type CourseSearch @model @auth(rules: [{ allow: public }]) {
   term: String! @index(name: "courseSearchByTerm")
   ipAddress: String
   country: String
-}
-
-type CyberMondayClick @model @auth(rules: [{ allow: public }]) {
-  id: ID!
-  object: String
-  ipAddress: String
-  country: String
-  device: String
 }
 
 type APSPresentationClick @model @auth(rules: [{ allow: public }]) {
@@ -1116,26 +1072,6 @@ type Click @model @auth(rules: [{ allow: public }]) {
   location: String
 }
 
-type IndiaClick @model @auth(rules: [{ allow: public }]) {
-  id: ID!
-  courseID: String! @index(name: "indiaClicksByCourse")
-  page: String
-  ipAddress: String
-  country: String
-  lat: String
-  long: String
-  referrer: String
-  nextPath: String
-  format: String
-}
-
-type IndiaCourseSearch @model @auth(rules: [{ allow: public }]) {
-  id: ID!
-  term: String! @index(name: "indiaCourseSearchByTerm")
-  ipAddress: String
-  country: String
-}
-
 ######### INDEX TEMPLATES #########
 
 type IndexTemplate @model @auth(rules: [{ allow: public }]) {
@@ -1205,9 +1141,6 @@ type EventTemplate @model @auth(rules: [{ allow: public }]) {
   hero: String
   link: String
   photos: [EventPhoto] @hasMany
-  presentations: [EventPresentation] @hasMany
-  agenda: EventAgenda @hasOne
-  speakers: [EventSpeaker] @hasMany
   slug: String! @index(name: "eventBySlug")
   logo: String
   clicks: [EventClick] @hasMany
@@ -1231,43 +1164,6 @@ type UserEventPhoto @model @auth(rules: [{ allow: public }]) {
   event: String
   approved: Boolean @default(value: "false")
   approvedId: String
-}
-
-type EventPresentation @model @auth(rules: [{ allow: public }]) {
-  id: ID!
-  presentation: String
-  hero: String
-  event: EventTemplate @belongsTo
-}
-
-type EventAgenda @model @auth(rules: [{ allow: public }]) {
-  id: ID!
-  items: [EventAgendaItem] @hasMany
-  event: EventTemplate @belongsTo
-}
-
-type EventAgendaItem @model @auth(rules: [{ allow: public }]) {
-  id: ID!
-  title: String
-  description: String
-  location: String
-  type: String
-  start: String
-  end: String
-  speakers: [EventSpeaker] @hasMany
-  agenda: EventAgenda @belongsTo
-}
-
-type EventSpeaker @model @auth(rules: [{ allow: public }]) {
-  id: ID!
-  name: String
-  title: String
-  company: String
-  email: String
-  image: String
-  logo: String
-  event: EventTemplate @belongsTo
-  agendaItems: [EventAgendaItem] @hasMany
 }
 
 type EventClick @model @auth(rules: [{ allow: public }]) {
@@ -1533,24 +1429,6 @@ type Achievement @model @auth(rules: [{ allow: public }]) {
   users: [User] @manyToMany(relationName: "AchievementUsers")
 }
 
-######### TESTING #########
-
-type Test @model @auth(rules: [{ allow: public }]) {
-  id: ID!
-  name: String
-  email: String! @index(name: "testByEmail")
-  totalTasks: Int
-  tasks: [TestTask] @hasMany
-}
-
-type TestTask @model @auth(rules: [{ allow: public }]) {
-  id: ID!
-  test: Test @belongsTo
-  task: String
-  completed: Boolean @default(value: "false")
-  completedDate: String
-}
-
 ######### COURSE REVIEWS #########
 
 type CourseReview @model @auth(rules: [{ allow: public }]) {
@@ -1659,15 +1537,6 @@ type LibrarySurvey @model @auth(rules: [{ allow: public }]) {
   id: ID!
   company: String
   options: [String]
-}
-
-type CyberMondayCode @model @auth(rules: [{ allow: public }]) {
-  id: ID!
-  code: String
-  usedBy: String
-  dayValid: String
-  dayUsed: String
-  isUsed: Boolean @default(value: "false")
 }
 
 type ApprovedAPS25MediaPage @model @auth(rules: [{ allow: public }]) {
@@ -1879,6 +1748,21 @@ type OutreachTarget @model @auth(rules: [{ allow: public }]) {
   category: String
   latitude: Float
   longitude: Float
+  industry: String
+  spsWebCategory: String
+  roleCategory: String
+  employeeCount: String
+  companyLocation: String
+  leadState: String
+  linkedInEmail: String
+  messageUsed: String
+  connected: String
+  messageSent: String
+  responded: String
+  followUp: String
+  leadStatus: String
+  psMember: String
+  pipeline: String
   archived: Boolean @default(value: "false")
   createdAt: AWSDateTime
 }
@@ -1904,6 +1788,21 @@ type OutreachContact @model @auth(rules: [{ allow: public }]) {
   category: String
   latitude: Float
   longitude: Float
+  industry: String
+  spsWebCategory: String
+  roleCategory: String
+  employeeCount: String
+  companyLocation: String
+  leadState: String
+  linkedInEmail: String
+  messageUsed: String
+  connected: String
+  messageSent: String
+  responded: String
+  followUp: String
+  leadStatus: String
+  psMember: String
+  pipeline: String
   archived: Boolean @default(value: "false")
   createdAt: AWSDateTime
 }
