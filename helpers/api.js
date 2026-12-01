@@ -1371,7 +1371,6 @@ export const getAWSUser = async (email) => {
             }
           }
           company
-          companyID
           cpsFormID
           dailyStreak
           email
