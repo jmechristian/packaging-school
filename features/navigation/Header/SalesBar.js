@@ -3,17 +3,13 @@ import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 import { useSelector } from 'react-redux';
 import { API } from 'aws-amplify';
-import {
-  CheckIcon,
-  ClipboardDocumentIcon,
-  ClockIcon,
-} from '@heroicons/react/24/outline';
+import { CheckIcon, ClipboardDocumentIcon } from '@heroicons/react/24/outline';
 import { createSalesbarClick } from '../../../src/graphql/mutations';
 import { trackAbPromoClick } from '../../../libs/analytics';
 
 const Lottie = dynamic(() => import('lottie-react'), { ssr: false });
 
-const COUPON_CODE = 'packagingschoolcyber2026';
+const COUPON_CODE = 'psholidaysavings2026';
 const LEAF_COPY_COUNT = 3;
 
 const FallingLeaf = ({ animationData, speed, frame }) => {
@@ -135,9 +131,9 @@ const SalesBar = () => {
 
     trackAbPromoClick({
       pagePath: router.asPath,
-      source: 'cyber_monday_sales_bar',
+      source: 'holiday_savings_sales_bar',
       metadata: {
-        promo: 'cyber_monday_2026',
+        promo: 'holiday_savings_2026',
         action: 'copy_coupon',
         code: COUPON_CODE,
         copied: didCopy,
@@ -164,7 +160,7 @@ const SalesBar = () => {
           {leaves ? <FallingLeaves animationData={leaves} /> : null}
           <div className='w-full max-w-[20rem] shrink-0 text-center lg:w-auto lg:max-w-none lg:text-left'>
             <div className='text-xl font-bold !leading-none text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.9)] md:text-2xl'>
-              Cyber Monday Deal Live!
+              Holiday Savings Deal Live!
             </div>
             <div className='mt-1 text-sm !leading-none text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.9)] md:text-base'>
               <span className='font-semibold text-clemson [text-shadow:0_1px_2px_rgba(0,0,0,0.9)]'>
@@ -175,6 +171,10 @@ const SalesBar = () => {
           </div>
 
           <div className='flex shrink-0 flex-col items-center gap-1.5 sm:flex-row sm:gap-3'>
+            <div className='flex items-center gap-1.5 text-xs font-medium !leading-none text-white sm:text-sm'>
+              <span className='font-semibold'>{COUPON_CODE}</span>
+              <span className='text-white/40'>|</span>
+            </div>
             <button
               type='button'
               onClick={copyCoupon}
@@ -191,21 +191,6 @@ const SalesBar = () => {
               )}
               {copied ? 'Copied' : 'Copy code'}
             </button>
-            <div className='flex items-center gap-1 text-xs font-medium !leading-none text-white sm:text-sm'>
-              <span className='font-semibold'>{COUPON_CODE}</span>
-              <span className='text-white/40'>|</span>
-              <ClockIcon
-                className='h-3.5 w-3.5 shrink-0 text-clemson'
-                aria-hidden='true'
-              />
-              <span>
-                Ends{' '}
-                <span className='font-semibold text-clemson'>
-                  November 30th
-                </span>{' '}
-                at midnight
-              </span>
-            </div>
           </div>
         </div>
       </div>
