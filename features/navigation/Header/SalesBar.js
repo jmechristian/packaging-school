@@ -10,11 +10,25 @@ import { trackAbPromoClick } from '../../../libs/analytics';
 const Lottie = dynamic(() => import('lottie-react'), { ssr: false });
 
 const COUPON_CODE = 'psholidaysavings2026';
-const LEAF_COPY_COUNT = 3;
+const SNOW_COPY_COUNT = 2;
+const SNOW_FRAME_START = 49;
+const SNOW_FRAME_SPAN = 45;
+const SNOW_SCALE = 40;
 
-const FallingLeaf = ({ animationData, speed, frame }) => {
+const FallingSnowflake = ({ animationData, speed, frame }) => {
   const lottieRef = useRef(null);
-  const [data] = useState(() => JSON.parse(JSON.stringify(animationData)));
+  const [data] = useState(() => {
+    const clone = JSON.parse(JSON.stringify(animationData));
+    clone.assets?.forEach((asset) => {
+      asset.layers?.forEach((layer) => {
+        const scale = layer.ks?.s;
+        if (scale && Array.isArray(scale.k)) {
+          scale.k = [SNOW_SCALE, SNOW_SCALE, 100];
+        }
+      });
+    });
+    return clone;
+  });
 
   return (
     <Lottie
@@ -34,11 +48,11 @@ const FallingLeaf = ({ animationData, speed, frame }) => {
   );
 };
 
-const FallingLeaves = ({ animationData }) => {
+const FallingSnow = ({ animationData }) => {
   const [copies] = useState(() =>
-    Array.from({ length: LEAF_COPY_COUNT }, () => ({
+    Array.from({ length: SNOW_COPY_COUNT }, () => ({
       speed: 0.65 + Math.random() * 0.7,
-      frame: Math.floor(Math.random() * 280),
+      frame: SNOW_FRAME_START + Math.floor(Math.random() * SNOW_FRAME_SPAN),
       shift: Math.round((Math.random() - 0.5) * 24),
     }))
   );
@@ -46,7 +60,7 @@ const FallingLeaves = ({ animationData }) => {
   return (
     <div
       aria-hidden='true'
-      className='pointer-events-none absolute right-full top-1/2 z-0 flex -translate-y-1/2'
+      className='pointer-events-none absolute right-[calc(100%-7rem)] top-1/2 z-0 flex -translate-y-1/2 lg:right-full'
       style={{
         WebkitMaskImage:
           'linear-gradient(to right, #000 0%, #000 82%, transparent 100%)',
@@ -57,10 +71,10 @@ const FallingLeaves = ({ animationData }) => {
       {copies.map((copy, index) => (
         <div
           key={index}
-          className='h-[220px] w-[110px] sm:h-[280px] sm:w-[145px] lg:h-[340px] lg:w-[168px] [&:not(:first-child)]:-ml-8'
+          className='h-[200px] w-[800px] sm:h-[230px] sm:w-[920px] lg:h-[260px] lg:w-[1040px] [&:not(:first-child)]:-ml-64'
           style={{ marginTop: copy.shift }}
         >
-          <FallingLeaf
+          <FallingSnowflake
             animationData={animationData}
             speed={copy.speed}
             frame={copy.frame}
@@ -74,15 +88,15 @@ const FallingLeaves = ({ animationData }) => {
 const SalesBar = () => {
   const router = useRouter();
   const { location } = useSelector((state) => state.auth);
-  const [leaves, setLeaves] = useState(null);
+  const [snowflakes, setSnowflakes] = useState(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
-    fetch('/leaves.json')
+    fetch('/snowflakes.json')
       .then((response) => response.json())
       .then((data) => {
-        if (!cancelled) setLeaves(data);
+        if (!cancelled) setSnowflakes(data);
       })
       .catch(() => {});
     return () => {
@@ -157,7 +171,7 @@ const SalesBar = () => {
     <div className='relative overflow-hidden border-b-2 border-clemson bg-[#10141c]'>
       <div className='relative mx-auto flex min-h-[64px] w-full items-center justify-center px-4 py-2.5 md:px-8 md:py-3'>
         <div className='relative z-10 flex w-full max-w-full flex-col items-center gap-3 lg:w-fit lg:flex-row lg:gap-[5.6rem]'>
-          {leaves ? <FallingLeaves animationData={leaves} /> : null}
+          {snowflakes ? <FallingSnow animationData={snowflakes} /> : null}
           <div className='w-full max-w-[20rem] shrink-0 text-center lg:w-auto lg:max-w-none lg:text-left'>
             <div className='text-xl font-bold !leading-none text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.9)] md:text-2xl'>
               Holiday Savings Deal Live!
