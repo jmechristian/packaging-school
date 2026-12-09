@@ -29,6 +29,10 @@ const Page = ({ pageData }) => {
     siteUrl,
   );
 
+  const staff = (pageData?.listStaff?.items ?? []).filter(
+    (person) => person?.active !== false,
+  );
+
   return (
     <>
       <Meta
@@ -40,7 +44,7 @@ const Page = ({ pageData }) => {
       />
       <Mission />
       <TestimonialsCallout />
-      <Staff staff={pageData?.listStaff?.items ?? []} />
+      <Staff staff={staff} />
       <Timeline />
       <GradientCTA
         headline='Ready to Elevate Your Career?'
