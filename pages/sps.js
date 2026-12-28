@@ -115,10 +115,10 @@ export default function SoutheasternPackagingSummit() {
           </div>
           <div className='hero-image'>
             <img
-              src='/images/sps/conversation.webp'
-              alt='Packaging professionals discussing a real project around a table at the Automotive Packaging Summit'
-              width='853'
-              height='784'
+              src='/images/sps/hurley.webp'
+              alt='A packaging professional holding a yellow printed part beside a MakerBot Replicator'
+              width='1920'
+              height='1080'
             />
             <div className='hero-note'>
               <strong>
@@ -129,7 +129,7 @@ export default function SoutheasternPackagingSummit() {
               </strong>
               <span>Your challenge is where the work begins.</span>
             </div>
-            <p className='hero-caption'>From our Automotive Packaging Summit</p>
+            <p className='hero-caption'>Packaging design and prototyping</p>
           </div>
         </div>
       </section>
@@ -477,7 +477,7 @@ export default function SoutheasternPackagingSummit() {
           width: 100%;
           height: 100%;
           object-fit: cover;
-          object-position: center 35%;
+          object-position: 22% center;
           display: block;
         }
         .hero-image::after {
@@ -775,6 +775,9 @@ export default function SoutheasternPackagingSummit() {
           .hero-image {
             height: 560px;
             margin-left: 0;
+          }
+          .hero-image img {
+            object-position: 42% center;
           }
           .hero-foot {
             grid-template-columns: repeat(4, 1fr);
